@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تقييم القرارات</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top-header">
+      <div class="header-row">
+        <div>
+          <h1>تقييم القرارات</h1>
+          <p class="sub">نموذج تقييم شلدرن صالون</p>
+        </div>
+        <button id="printBtn" class="print-btn" type="button">🖨 طباعة</button>
+      </div>
+    </header>
+
+    <!-- بيانات القرار -->
+    <section class="decision-meta card">
+      <div class="meta-row">
+        <label for="decisionName">القرار</label>
+        <input id="decisionName" type="text" placeholder="مثال: فتح فرع جديد" />
+      </div>
+      <div class="meta-row">
+        <label for="decisionNo">رقم القرار</label>
+        <input id="decisionNo" type="text" placeholder="مثال: 01-2025" />
+      </div>
+      <div class="meta-row wide">
+        <label for="dept">الإدارة المصدرة للقرار</label>
+        <input id="dept" type="text" placeholder="مثال: الإدارة التنفيذية" />
+      </div>
+    </section>
+
+    <!-- أوزان الاستراتيجيات -->
+    <section class="weights card">
+      <div class="weights-head">
+        <h2>الأوزان الاستراتيجية</h2>
+        <p class="note">النسب هنا % وتتوزع على خمس استراتيجيات</p>
+      </div>
+      <div class="weights-grid" id="strategy-weights">
+        <div class="w-title">الاستراتيجية</div>
+        <div class="w-title">الأولى</div>
+        <div class="w-title">الثانية</div>
+        <div class="w-title">الثالثة</div>
+        <div class="w-title">الرابعة</div>
+        <div class="w-title">الخامسة</div>
+
+        <div class="w-label">الوزن (%)</div>
+        <input type="number" min="0" max="100" step="0.1" value="20" data-weight="0" />
+        <input type="number" min="0" max="100" step="0.1" value="25" data-weight="1" />
+        <input type="number" min="0" max="100" step="0.1" value="15" data-weight="2" />
+        <input type="number" min="0" max="100" step="0.1" value="20" data-weight="3" />
+        <input type="number" min="0" max="100" step="0.1" value="20" data-weight="4" />
+      </div>
+      <p class="sum-info" id="weights-warning"></p>
+    </section>
+
+    <!-- بلوكات الاستراتيجيات -->
+    <section id="strategies-container"></section>
+
+    <!-- الملخص -->
+    <section class="summary card">
+      <h2>الملخص</h2>
+      <div class="summary-grid" id="summary-table"></div>
+
+      <div class="overall">
+        <div class="overall-top">
+          <span>المؤشر العام:</span>
+          <strong id="overall-value">0%</strong>
+        </div>
+
+        <div class="scale-wrapper">
+          <div class="scale-bar" id="scale-bar">
+            <div class="scale-pointer" id="scale-pointer">
+              <span class="dot"></span>
+              <span class="tri"></span>
+            </div>
+          </div>
+          <div class="scale-labels">
+            <span>0%</span>
+            <span>50%</span>
+            <span>100%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- إحصائيات سريعة -->
+    <section class="quick-stats card">
+      <div class="stat" id="stat-total">
+        <div class="stat-title">إجمالي الأهداف</div>
+        <div class="stat-value">0</div>
+      </div>
+      <div class="stat" id="stat-filled">
+        <div class="stat-title">أهداف تم تقييمها</div>
+        <div class="stat-value">0</div>
+      </div>
+      <div class="stat" id="stat-complete">
+        <div class="stat-title">نسبة التغطية</div>
+        <div class="stat-value">0%</div>
+      </div>
+      <div class="stat" id="stat-best">
+        <div class="stat-title">أعلى استراتيجية</div>
+        <div class="stat-value">—</div>
+      </div>
+    </section>
+
+    <!-- جدول المعايير -->
+    <section class="card key-table">
+      <h2>جدول معايير النتيجة</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المعيار</th>
+            <th>النسبة</th>
+            <th>التأثير</th>
+            <th>الوصف</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ضعيف</td>
+            <td>0% - 20%</td>
+            <td>0</td>
+            <td>الأداء منخفض بشكل واضح ولا يحقق الحد الأدنى من الأهداف.</td>
+          </tr>
+          <tr>
+            <td>اقل من المتوقع</td>
+            <td>20% - 40%</td>
+            <td>0.5</td>
+            <td>تم تحقيق جزء من المستهدف لكن أقل من المطلوب.</td>
+          </tr>
+          <tr>
+            <td>متوقع</td>
+            <td>40% - 60%</td>
+            <td>0.75</td>
+            <td>الأداء يطابق المستهدف.</td>
+          </tr>
+          <tr>
+            <td>فوق المتوقع</td>
+            <td>60% - 80%</td>
+            <td>0.9</td>
+            <td>تجاوز المستهدف بنسبة ملحوظة.</td>
+          </tr>
+          <tr>
+            <td>استثنائي</td>
+            <td>80% - 100%</td>
+            <td>1</td>
+            <td>أداء متميز جدًا.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

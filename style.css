@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+:root {
+  --bg: #edf1f5;
+  --card: #fff;
+  --line: #d1d5db;
+  --title: #0f172a;
+  --muted: #6b7280;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  direction: rtl;
+}
+
+.app {
+  max-width: 1180px;
+  margin: 26px auto 60px;
+  padding: 0 16px 80px;
+}
+
+.top-header { margin-bottom: 18px; }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.top-header h1 { margin: 0; font-size: 2.1rem; color: #0f172a; }
+.top-header .sub { margin-top: 4px; color: #94a3b8; }
+
+.print-btn {
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.print-btn:hover { opacity: .9; }
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.02);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+/* القرار */
+.decision-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.decision-meta label { font-weight: 500; margin-bottom: 4px; display: block; }
+.decision-meta input {
+  width: 100%; border: 1px solid #cbd5e1; border-radius: 9px;
+  padding: 7px 10px; font-size: .9rem; background: #fff;
+}
+
+/* الأوزان */
+.weights-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.weights-grid {
+  display: grid;
+  grid-template-columns: 140px repeat(5, minmax(60px, 1fr));
+  gap: 4px;
+  align-items: center;
+  margin-top: 10px;
+}
+.w-title {
+  background: #0f172a; color: #fff; padding: 7px 5px;
+  text-align: center; border-radius: 7px 7px 0 0;
+}
+.w-label {
+  background: #e2e8f0; padding: 7px 6px;
+  border-radius: 7px 0 0 7px; font-weight: 500;
+}
+.weights-grid input {
+  width: 100%; text-align: center; border: 1px solid #cbd5e1;
+  border-radius: 7px; padding: 6px;
+}
+.sum-info { margin-top: 6px; font-size: .78rem; color: #dc2626; }
+
+/* الاستراتيجيات */
+.strategy-block {
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  page-break-inside: avoid; /* مهم للطباعة */
+}
+.strategy-header {
+  background: #0f172a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+}
+.strategy-header h3 { margin: 0; font-size: .9rem; }
+.strategy-body {
+  overflow-x: auto;
+}
+.strategy-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 880px;
+}
+.strategy-table th,
+.strategy-table td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 5px;
+  font-size: .78rem;
+  text-align: right;
+}
+.strategy-table th { background: #e5e7eb; }
+.strategy-table td input,
+.strategy-table td select,
+.strategy-table td textarea {
+  width: 100%; border: 1px solid #cbd5e1; border-radius: 4px;
+  padding: 3px 4px; font-size: .75rem;
+}
+.strategy-table td textarea { resize: vertical; min-height: 32px; }
+.strategy-table td.readonly { background: #f1f5f9; text-align: center; font-weight: 500; }
+
+.strategy-footer {
+  background: #f8fafc;
+  padding: 6px 10px;
+  font-size: .78rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* الملخص */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+.summary-grid .summary-label {
+  background: #e2e8f0;
+  padding: 6px 7px;
+  border-radius: 7px;
+  font-weight: 500;
+}
+.summary-grid .summary-value {
+  background: #f8fafc;
+  padding: 6px 7px;
+  border-radius: 7px;
+  text-align: center;
+}
+
+.overall { margin-top: 10px; }
+.overall-top {
+  display: flex; gap: 8px; align-items: center;
+  font-size: 1rem;
+}
+.overall-top strong { font-size: 1.2rem; }
+
+/* المؤشر */
+.scale-wrapper { margin-top: 12px; position: relative; }
+.scale-bar {
+  position: relative;
+  height: 30px;
+  border-radius: 999px;
+  background: linear-gradient(to right,
+    #b91c1c 0%,
+    #f97316 20%,
+    #fde68a 40%,
+    #d9f99d 55%,
+    #34d399 75%,
+    #166534 100%
+  );
+  overflow: visible;
+}
+.scale-pointer {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+.scale-pointer .dot {
+  width: 14px;
+  height: 14px;
+  background: #0f172a;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 3px 6px rgba(0,0,0,.25);
+}
+.scale-pointer .tri {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #0f172a;
+  margin-top: -1px;
+}
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: .7rem;
+  color: #475569;
+  margin-top: 6px;
+}
+
+/* إحصائيات سريعة */
+.quick-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+.stat {
+  background: #f8fafc;
+  border: 1px solid rgba(15,23,42,0.05);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.stat-title {
+  font-size: .75rem;
+  color: #64748b;
+  margin-bottom: 4px;
+}
+.stat-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+/* جدول key */
+.key-table table { width: 100%; border-collapse: collapse; }
+.key-table th,
+.key-table td { border: 1px solid #e2e8f0; padding: 6px; font-size: .76rem; }
+.key-table th { background: #0f172a; color: #fff; }
+
+/* موبايل */
+@media (max-width: 720px) {
+  .weights-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .strategy-header { flex-direction: column; align-items: flex-start; }
+}
+
+/* ===================== */
+/*      الطــــبــاعــة    */
+/* ===================== */
+@media print {
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+  
+    body {
+      background: #fff !important;
+    }
+  
+    .app {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  
+    .card {
+      box-shadow: none !important;
+      border: 1px solid #d1d5db;
+    }
+  
+    /* خبّي زر الطباعة */
+    .print-btn {
+      display: none !important;
+    }
+  
+    /* أهم حاجة: إلغاء السكروول */
+    .strategy-body {
+      overflow: visible !important;
+    }
+  
+    .strategy-table {
+      min-width: 100% !important;
+      width: 100% !important;
+    }
+  
+    /* اسمح بتقسيم الاستراتيجية علشان ما يسيبش صفحة فاضية */
+    .strategy-block {
+      page-break-inside: auto;
+      page-break-after: auto;
+      margin-bottom: 6mm;   /* مسافة صغيرة بين الاستراتيجيات */
+    }
+  
+    /* لكن ما تقطعش الهيدر ولا الفوتر */
+    .strategy-header,
+    .strategy-footer {
+      page-break-inside: avoid;
+    }
+  
+    /* وحاول ما تقطعش الصف الواحد */
+    .strategy-table tr {
+      page-break-inside: avoid;
+    }
+  
+    /* اختياري: صغّر الخط شوية في الطباعة يقلل عدد الصفحات */
+    .strategy-table th,
+    .strategy-table td {
+      font-size: 11px;
+    }
+  
+    .quick-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  
